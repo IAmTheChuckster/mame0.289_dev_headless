@@ -12,8 +12,10 @@ for private testing with your own dumps. No ROM data is included.
 - **Capcom CPS2 driver** (`bin/cps2`): `mmatrix` (Mars Matrix) and its clones, the other sets in MAME's `capcom/cps2.cpp`,
   plus the CPS1 sets in `capcom/cps1.cpp`.
   QSound games (all of CPS2) also need MAME's `qsound.zip` (`dl-1425.bin`) in `roms/`.
+- **Psikyo SH2 driver** (`bin/psikyo`): `dragnblz` (Dragon Blaze) and other Psikyo SH-2 games in MAME's `psikyo/psikyosh.cpp`
+  (`s1945ii`, `gnbarich`, `gunbird2`, `tgm2`, `mahjngen`, `soldivid`, `strikers1945iii`, ...).
 
-The scripts pick the right binary for `GAME` automatically (or set `DRIVER=cv1k` / `DRIVER=cave` / `DRIVER=batsugun` / `DRIVER=cps2`).
+The scripts pick the right binary for `GAME` automatically (or set `DRIVER=cv1k` / `DRIVER=cave` / `DRIVER=batsugun` / `DRIVER=cps2` / `DRIVER=psikyo`).
 
 ## ROMs
 Put your sets in `roms/` as `<set>.zip`, `<set>.7z` or folders `roms/<set>/`.
@@ -39,6 +41,7 @@ Tokens: `U D L R` stick, `A B C Q` buttons 1-4, `K` coin, `V` service coin, `S` 
 - 68000 Cave (dfeveron): 64 KB at 0x100000-0x10FFFF (e.g. `BT_DUMP=100000:10000`); buttons 1-3 only
 - Toaplan Batsugun: 64 KB 68000 RAM at 0x100000-0x10FFFF (e.g. `BT_DUMP=100000:10000`); buttons 1-3 only
 - Capcom CPS2 (mmatrix): 64 KB 68000 work RAM at 0xFF0000-0xFFFFFF (e.g. `BT_DUMP=ff0000:10000`)
+- Psikyo SH2 (dragnblz): 64 KB main RAM at 0x0C000000-0x0C0FFFFF (e.g. `BT_DUMP=c000000:10000`)
 
 ## Requirements / rebuild
 If a binary won't start, install the libraries in `bin/apt_packages.txt`, or rebuild from source
@@ -46,6 +49,7 @@ If a binary won't start, install the libraries in `bin/apt_packages.txt`, or reb
 ```sh
 scripts/build_mame.sh          # all drivers
 scripts/build_mame.sh cave     # just one, -> bin/cave
+scripts/build_mame.sh psikyo   # Psikyo SH2 driver -> bin/psikyo
 ```
 To add a driver, add a line with its name and source files to the `case` in `scripts/build_mame.sh`.
 

@@ -14,8 +14,10 @@ for private testing with your own dumps. No ROM data is included.
   QSound games (all of CPS2) also need MAME's `qsound.zip` (`dl-1425.bin`) in `roms/`.
 - **Psikyo SH2 driver** (`bin/psikyo`): `dragnblz` (Dragon Blaze) and other Psikyo SH-2 games in MAME's `psikyo/psikyosh.cpp`
   (`s1945ii`, `gnbarich`, `gunbird2`, `tgm2`, `mahjngen`, `soldivid`, `strikers1945iii`, ...).
+- **IGS PGM driver** (`bin/pgm`): `ddp3` (DoDonPachi III), `ddpdoja` (DaiOuJou), `ddp3blk` (Black Label), and all PGM/PGM2/PGM3 games in MAME's `igs/pgm.cpp`, `igs/pgm2.cpp`, `igs/pgm3.cpp`.
+  Needs `pgm.zip` BIOS in `roms/` (`pgm_m01s.rom`, `pgm_t01s.rom`).
 
-The scripts pick the right binary for `GAME` automatically (or set `DRIVER=cv1k` / `DRIVER=cave` / `DRIVER=batsugun` / `DRIVER=cps2` / `DRIVER=psikyo`).
+The scripts pick the right binary for `GAME` automatically (or set `DRIVER=cv1k` / `DRIVER=cave` / `DRIVER=batsugun` / `DRIVER=cps2` / `DRIVER=psikyo` / `DRIVER=pgm`).
 
 ## ROMs
 Put your sets in `roms/` as `<set>.zip`, `<set>.7z` or folders `roms/<set>/`.
@@ -42,6 +44,7 @@ Tokens: `U D L R` stick, `A B C Q` buttons 1-4, `K` coin, `V` service coin, `S` 
 - Toaplan Batsugun: 64 KB 68000 RAM at 0x100000-0x10FFFF (e.g. `BT_DUMP=100000:10000`); buttons 1-3 only
 - Capcom CPS2 (mmatrix): 64 KB 68000 work RAM at 0xFF0000-0xFFFFFF (e.g. `BT_DUMP=ff0000:10000`)
 - Psikyo SH2 (dragnblz): 64 KB main RAM at 0x0C000000-0x0C0FFFFF (e.g. `BT_DUMP=c000000:10000`)
+- IGS PGM (ddp3): 68K main RAM at 0x000000-0x0FFFFF (1 MB), ARM7 protection at 0x200000-0x20FFFF; use `BT_DUMP=0:10000` for 68K RAM
 
 ## Requirements / rebuild
 If a binary won't start, install the libraries in `bin/apt_packages.txt`, or rebuild from source
@@ -50,6 +53,7 @@ If a binary won't start, install the libraries in `bin/apt_packages.txt`, or reb
 scripts/build_mame.sh          # all drivers
 scripts/build_mame.sh cave     # just one, -> bin/cave
 scripts/build_mame.sh psikyo   # Psikyo SH2 driver -> bin/psikyo
+scripts/build_mame.sh pgm      # IGS PGM driver -> bin/pgm
 ```
 To add a driver, add a line with its name and source files to the `case` in `scripts/build_mame.sh`.
 

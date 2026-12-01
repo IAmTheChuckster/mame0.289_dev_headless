@@ -21,6 +21,7 @@
 | `batsugun` | Toaplan Batsugun | `toaplan/batsugun.cpp`, `gp9001.cpp`, `toaplan_coincounter.cpp` | Batsugun, Batsugun Special |
 | `cps2` | Capcom CPS2 | `capcom/cps2.cpp`, `cps2comm.cpp`, `cps2crypt.cpp`, `cps1.cpp`, `cps1_v.cpp`, `kabuki.cpp` | Mars Matrix, CPS1 games |
 | `psikyo` | Psikyo SH-2 | `psikyo/psikyosh.cpp`, `psikyosh_v.cpp`, `psikyo.cpp`, `psikyo_v.cpp` | **Dragon Blaze**, Strikers 1945 II/III, Gunbird 2, TGM2 |
+| `pgm` | IGS PGM | `igs/pgm.cpp`, `igs/pgm2.cpp`, `igs/pgm3.cpp`, `igs/pgmcrypt.cpp`, `igs/pgmprot_*.cpp`, `igs/igs02*.cpp`, `igs/igs_*.cpp` | **DoDonPachi III (ddp3)**, DaiOuJou, PGM2, PGM3 games |
 
 > **Adding a driver**: Edit `scripts/build_mame.sh` — add to `DRIVERS` list and add a `case` entry with `SOURCES=` pointing to the driver's `.cpp` files in MAME source.
 
@@ -30,7 +31,7 @@
 
 ```
 mame0.289_dev_headless/
-├── bin/                    # Compiled driver binaries (cv1k, cave, batsugun, cps2, psikyo)
+├── bin/                    # Compiled driver binaries (cv1k, cave, batsugun, cps2, psikyo, pgm)
 │   └── apt_packages.txt    # Runtime deps for Ubuntu
 ├── roms/                   # Your ROM zips/7z go here (gitignored)
 │   ├── dragnblz.zip
@@ -66,6 +67,22 @@ chmod +x ~/mame/bin/* ~/mame/scripts/*.sh
 echo -e '[user]\ndefault=mame_dev' | sudo tee /etc/wsl.conf
 wsl --terminate Ubuntu-24.04
 ```
+
+### Adding ROMs (from Windows)
+
+Copy your ROM zips to the WSL roms folder via the Windows network path:
+
+```
+\\wsl$\Ubuntu-24.04\home\mame_dev\mame\roms\
+```
+
+Or from PowerShell:
+
+```powershell
+cp D:\GitHub\mame0.289_dev_headless\roms\*.zip \\wsl$\Ubuntu-24.04\home\mame_dev\mame\roms\
+```
+
+The roms folder in WSL is: `~/mame/roms/` (expands to `/home/mame_dev/mame/roms/`)
 
 ---
 
@@ -135,6 +152,8 @@ STATE=stage1 BT_DUMP=c000000:10000 ./scripts/run.sh 600
 | Batsugun | 68K RAM | 0x100000–0x10FFFF (64 KB) | `100000:10000` |
 | CPS2 | 68K Work RAM | 0xFF0000–0xFFFFFF (64 KB) | `ff0000:10000` |
 | **Psikyo SH-2** | Main RAM | **0x0C000000–0x0C0FFFFF (64 KB)** | **`c000000:10000`** |
+| **IGS PGM (ddp3)** | 68K Main RAM | **0x000000–0x0FFFFF (1 MB)** | **`0:10000`** |
+| | ARM7 Protection | 0x200000–0x20FFFF | — |
 
 > Psikyo SH-2 uses the same base as CV1000 but only 64 KB mapped.
 
@@ -206,7 +225,9 @@ STATE=stage1 BT_DUMP=c000000:10000 ./scripts/run.sh 600
 | `scripts/build_mame.sh` | Driver list, source files, MAME tag |
 | `README.md` | User docs, supported games, RAM addresses |
 | `bin/apt_packages.txt` | Ubuntu runtime dependencies |
-| `dev_notes/dev_notes.md` | This template — copy and adapt |
+| `dev_notes/dev_notes.md` | **This file — append all build changes, new drivers, RAM addresses, issues, fixes here** |
+
+> 📝 **Rule**: Every time you add a driver, change build flags, discover a new RAM address, fix a build issue, or update a workflow — **append it to this file**. This file is the living build log for the project.
 
 ---
 
@@ -228,3 +249,21 @@ STATE=stage1 BT_DUMP=c000000:10000 ./scripts/run.sh 600
 - Psikyo driver: `src/mame/psikyo/psikyosh.cpp` (Dragon Blaze = `dragnblz`)
 - CV1000 patches: re-enable `akatana`, `ddpsdoj`, add `matsuri15` clone
 - Tested on: WSL Ubuntu 24.04
+
+---
+
+## 📋 Build Change Log
+
+> Append every build-related change here with date.
+
+| Date | Change | Files Modified |
+|------|--------|----------------|
+| 2026-12-01 | Added IGS PGM driver (`pgm`) for ddp3 (DoDonPachi III) | `scripts/build_mame.sh` (DRIVERS + case), `README.md`, `dev_notes/dev_notes.md` |
+| 2026-12-01 | Moved WSL to D:\WSL\Ubuntu-24.04 (33.8 GB VHDX) | `/etc/wsl.conf` |
+| 2026-12-01 | Set `mame_dev` as default WSL user | `/etc/wsl.conf` |
+| 2026-11-30 | Added Psikyo SH-2 driver (`psikyo`) for Dragon Blaze (`dragnblz`) | `scripts/build_mame.sh` (DRIVERS + case), `README.md`, `dev_notes/dev_notes.md` |
+| 2026-11-30 | Set `mame_dev` as default WSL user | `/etc/wsl.conf` |
+| 2026-11-30 | Copied MAME setup to `/home/mame_dev/mame/` | — |
+
+---
+*Add new entries above this line*
